@@ -2,7 +2,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[rnd(0,a.length-1)],
 function mk(s,t,q,ans,u,e){const st=Math.max(1,Math.round(ans*.2)),seen=new Set([nf(ans)]),w=[];
 sh([ans*2,ans/2,ans+st,ans-st,ans*3,ans+2*st,ans*10,ans/10,ans+1]).forEach(x=>{const k=nf(x);if(w.length<3&&x>0&&isFinite(x)&&!seen.has(k)){seen.add(k);w.push(x)}});
 const o=sh([ans,...w]);return{s,t,q,o:o.map(x=>nf(x)+(u?' '+u:'')),a:o.indexOf(ans),e}}
-const SB={2:'₂',3:'₃',5:'₅'},SP=['','¹','²','³','⁴','⁵','⁶'],M='Maths',P='Physics',C='Chemistry';
+const SB={2:'₂',3:'₃',5:'₅'},SP=['','¹','²','³','⁴','⁵','⁶'],M='Maths',PH='Physics',C='Chemistry';
 const fr=(x,y)=>{const g=gcd(x,y);return x/g+'/'+y/g};
 const G={
 Maths:[
@@ -17,18 +17,18 @@ Maths:[
 ()=>{const n=rnd(9,31);return mk(M,'Number bases',`Convert ${n.toString(2)} (base 2) to base 10.`,n,'',`Add the place values (16, 8, 4, 2, 1) where there is a 1. The answer is ${n}.`)},
 ()=>{const r=rnd(2,7),b=rnd(2,7),a=fr(r,r+b),w=[...new Set([fr(b,r+b),fr(r,b),fr(r+1,r+b),fr(r,r+b+1)])].filter(x=>x!=a).slice(0,3);const o=sh([a,...w]);return{s:M,t:'Probability',q:`A bag has ${r} red and ${b} blue balls. One ball is picked at random. Find the probability that it is red.`,o,a:o.indexOf(a),e:`P(red) = ${r}/${r+b}${a!=r+'/'+(r+b)?' = '+a:''}.`}}],
 Physics:[
-()=>{const u=rnd(0,10),a=rnd(2,6),t=rnd(3,8),v=u+a*t;return mk(P,'Motion',`A body with initial speed ${u} m/s accelerates at ${a} m/s² for ${t} s. Find its final speed.`,v,'m/s',`v = u + at = ${u} + ${a}(${t}) = ${v} m/s.`)},
-()=>{const a=pk([2,4,6]),t=rnd(3,10),s=a*t*t/2;return mk(P,'Motion',`A car starts from rest and accelerates at ${a} m/s² for ${t} s. How far does it travel?`,s,'m',`s = ut + ½at² = 0 + ½(${a})(${t}²) = ${s} m.`)},
-()=>{const m=rnd(2,20),a=rnd(2,9);return mk(P,'Forces',`What force gives a mass of ${m} kg an acceleration of ${a} m/s²?`,m*a,'N',`F = ma = ${m} × ${a} = ${m*a} N.`)},
-()=>{const m=pk([20,40,50,60]),h=pk([2,4,5,10]),t=pk([2,4,5,10]),w=m*10*h;return mk(P,'Work, energy and power',`A boy of mass ${m} kg climbs ${h} m in ${t} s. Find his power (g = 10 m/s²).`,w/t,'W',`Work = mgh = ${m} × 10 × ${h} = ${w} J. Power = ${w} ÷ ${t} = ${w/t} W.`)},
-()=>{const i=rnd(2,6),r=rnd(2,12);return mk(P,'Current electricity',`A current of ${i} A flows through a ${r} Ω resistor. Find the voltage across it.`,i*r,'V',`V = IR = ${i} × ${r} = ${i*r} V.`)},
-()=>{const p=pk([[6,3,2],[12,4,3],[6,6,3],[10,10,5],[20,5,4],[15,10,6]]);return mk(P,'Current electricity',`Find the effective resistance of ${p[0]} Ω and ${p[1]} Ω in parallel.`,p[2],'Ω',`1/R = 1/${p[0]} + 1/${p[1]}, which gives R = ${p[2]} Ω.`)},
-()=>{const f=rnd(20,100),l=rnd(2,8);return mk(P,'Waves',`A wave has frequency ${f} Hz and wavelength ${l} m. Find its speed.`,f*l,'m/s',`v = fλ = ${f} × ${l} = ${f*l} m/s.`)},
-()=>{const m=rnd(1,5),d=rnd(5,20);return mk(P,'Heat',`How much heat raises the temperature of ${m} kg of water by ${d} °C? (c = 4200 J/kg/K)`,m*4200*d,'J',`Q = mcΔθ = ${m} × 4200 × ${d} = ${m*4200*d} J.`)},
-()=>{const ma=rnd(4,9);return mk(P,'Simple machines',`A machine has a mechanical advantage of ${ma} and a velocity ratio of 10. Find its efficiency.`,ma*10,'%',`Efficiency = MA/VR × 100% = ${ma}/10 × 100% = ${ma*10}%.`)},
-()=>{const m=pk([2,4,6,8,10]),v=rnd(2,10);return mk(P,'Work, energy and power',`Find the kinetic energy of a ${m} kg body moving at ${v} m/s.`,m*v*v/2,'J',`KE = ½mv² = ½ × ${m} × ${v}² = ${m*v*v/2} J.`)},
-()=>{const m=rnd(2,15),v=rnd(2,12);return mk(P,'Momentum',`Find the momentum of a ${m} kg body moving at ${v} m/s.`,m*v,'kg m/s',`p = mv = ${m} × ${v} = ${m*v} kg m/s.`)},
-()=>{const t=pk([[10,15,30],[10,20,20],[12,18,36],[15,30,30],[20,30,60],[10,30,15],[6,9,18],[8,24,12]]);return mk(P,'Light',`An object is ${t[1]} cm from a concave mirror of focal length ${t[0]} cm. Find the image distance.`,t[2],'cm',`1/v = 1/f − 1/u = 1/${t[0]} − 1/${t[1]}, so v = ${t[2]} cm.`)}],
+()=>{const u=rnd(0,10),a=rnd(2,6),t=rnd(3,8),v=u+a*t;return mk(PH,'Motion',`A body with initial speed ${u} m/s accelerates at ${a} m/s² for ${t} s. Find its final speed.`,v,'m/s',`v = u + at = ${u} + ${a}(${t}) = ${v} m/s.`)},
+()=>{const a=pk([2,4,6]),t=rnd(3,10),s=a*t*t/2;return mk(PH,'Motion',`A car starts from rest and accelerates at ${a} m/s² for ${t} s. How far does it travel?`,s,'m',`s = ut + ½at² = 0 + ½(${a})(${t}²) = ${s} m.`)},
+()=>{const m=rnd(2,20),a=rnd(2,9);return mk(PH,'Forces',`What force gives a mass of ${m} kg an acceleration of ${a} m/s²?`,m*a,'N',`F = ma = ${m} × ${a} = ${m*a} N.`)},
+()=>{const m=pk([20,40,50,60]),h=pk([2,4,5,10]),t=pk([2,4,5,10]),w=m*10*h;return mk(PH,'Work, energy and power',`A boy of mass ${m} kg climbs ${h} m in ${t} s. Find his power (g = 10 m/s²).`,w/t,'W',`Work = mgh = ${m} × 10 × ${h} = ${w} J. Power = ${w} ÷ ${t} = ${w/t} W.`)},
+()=>{const i=rnd(2,6),r=rnd(2,12);return mk(PH,'Current electricity',`A current of ${i} A flows through a ${r} Ω resistor. Find the voltage across it.`,i*r,'V',`V = IR = ${i} × ${r} = ${i*r} V.`)},
+()=>{const p=pk([[6,3,2],[12,4,3],[6,6,3],[10,10,5],[20,5,4],[15,10,6]]);return mk(PH,'Current electricity',`Find the effective resistance of ${p[0]} Ω and ${p[1]} Ω in parallel.`,p[2],'Ω',`1/R = 1/${p[0]} + 1/${p[1]}, which gives R = ${p[2]} Ω.`)},
+()=>{const f=rnd(20,100),l=rnd(2,8);return mk(PH,'Waves',`A wave has frequency ${f} Hz and wavelength ${l} m. Find its speed.`,f*l,'m/s',`v = fλ = ${f} × ${l} = ${f*l} m/s.`)},
+()=>{const m=rnd(1,5),d=rnd(5,20);return mk(PH,'Heat',`How much heat raises the temperature of ${m} kg of water by ${d} °C? (c = 4200 J/kg/K)`,m*4200*d,'J',`Q = mcΔθ = ${m} × 4200 × ${d} = ${m*4200*d} J.`)},
+()=>{const ma=rnd(4,9);return mk(PH,'Simple machines',`A machine has a mechanical advantage of ${ma} and a velocity ratio of 10. Find its efficiency.`,ma*10,'%',`Efficiency = MA/VR × 100% = ${ma}/10 × 100% = ${ma*10}%.`)},
+()=>{const m=pk([2,4,6,8,10]),v=rnd(2,10);return mk(PH,'Work, energy and power',`Find the kinetic energy of a ${m} kg body moving at ${v} m/s.`,m*v*v/2,'J',`KE = ½mv² = ½ × ${m} × ${v}² = ${m*v*v/2} J.`)},
+()=>{const m=rnd(2,15),v=rnd(2,12);return mk(PH,'Momentum',`Find the momentum of a ${m} kg body moving at ${v} m/s.`,m*v,'kg m/s',`p = mv = ${m} × ${v} = ${m*v} kg m/s.`)},
+()=>{const t=pk([[10,15,30],[10,20,20],[12,18,36],[15,30,30],[20,30,60],[10,30,15],[6,9,18],[8,24,12]]);return mk(PH,'Light',`An object is ${t[1]} cm from a concave mirror of focal length ${t[0]} cm. Find the image distance.`,t[2],'cm',`1/v = 1/f − 1/u = 1/${t[0]} − 1/${t[1]}, so v = ${t[2]} cm.`)}],
 Chemistry:[
 ()=>{const s=pk([['H₂O',18],['CO₂',44],['NaOH',40],['CaCO₃',100],['H₂SO₄',98],['CH₄',16],['O₂',32],['MgO',40]]),n=pk([0.1,0.25,0.5,2,3]),m=+nf(n*s[1]);return mk(C,'Mole concept',`How many moles are in ${m} g of ${s[0]} (molar mass ${s[1]} g/mol)?`,n,'mol',`moles = mass ÷ molar mass = ${m} ÷ ${s[1]} = ${n} mol.`)},
 ()=>{const s=pk([['H₂O',18],['CO₂',44],['NaOH',40],['CaCO₃',100],['H₂SO₄',98],['CH₄',16],['O₂',32],['MgO',40]]),n=pk([0.1,0.25,0.5,2,3]),m=+nf(n*s[1]);return mk(C,'Mole concept',`What is the mass of ${n} mol of ${s[0]} (molar mass ${s[1]} g/mol)?`,m,'g',`mass = moles × molar mass = ${n} × ${s[1]} = ${m} g.`)},
