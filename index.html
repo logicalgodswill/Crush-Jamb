@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Pro</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f6fb;--fg:#14182b;--c:#fff;--p:#1d4ed8;--bd:#d9deee}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1222;--fg:#e8ebf8;--c:#181d34;--p:#4f7cff;--bd:#2a3050}}
+body{margin:0;font:16px/1.45 Georgia,serif;background:var(--bg);color:var(--fg);padding-bottom:72px}
+h2,h3,button,input,select,textarea,#nav{font-family:system-ui,sans-serif}
+#v{padding:14px;max-width:640px;margin:auto}
+input,select,textarea{width:100%;box-sizing:border-box;padding:10px;margin:4px 0 8px;border:1px solid var(--bd);border-radius:8px;background:var(--c);color:var(--fg);font-size:16px}
+button{padding:10px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--c);color:var(--fg);font-size:15px}
+.b{background:var(--p);color:#fff;border:0;width:100%;margin-top:6px}
+.o{display:block;width:100%;text-align:left;margin:7px 0}.sel{border-color:var(--p);background:var(--p);color:#fff}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:8px 0}
+.ok{border-left:4px solid #16a34a}.no{border-left:4px solid #dc2626}
+.row{display:flex;gap:8px}.row button{flex:1}.top{display:flex;justify-content:space-between}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.m,small{opacity:.7}.bad{color:#dc2626}.q{font-size:19px;font-weight:600}
+.big2{font-size:30px;font-weight:700;text-align:center;margin:8px}.big{min-height:120px;text-align:center;font-size:19px}
+.today{background:var(--p);color:#fff;padding:2px 6px;border-radius:6px;font-size:12px}
+[hidden]{display:none!important}label.r{display:flex;gap:8px;align-items:center}label.r input{width:auto}
+summary{font-weight:600;padding:8px 0}
+#nav{position:fixed;bottom:0;left:0;right:0;display:flex;overflow-x:auto;background:var(--c);border-top:1px solid var(--bd)}
+#nav button{flex:0 0 auto;border:0;border-radius:0;padding:15px 13px;font-size:12px;background:none}
+#nav .on{color:var(--p);font-weight:700;box-shadow:inset 0 3px var(--p)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.kp button{padding:15px 0;font-size:18px}
+.t{position:fixed;top:10px;left:10px;right:10px;background:var(--p);color:#fff;padding:12px;border-radius:8px;z-index:9;text-align:center;font-family:system-ui}
+@media print{#nav,.row{display:none}body{background:#fff;color:#000}}
+</style></head><body>
+<div id="v"></div><div id="nav"></div>
+<script src="content.js"></script><script src="gen.js"></script><script src="app.js"></script>
+</body></html>
